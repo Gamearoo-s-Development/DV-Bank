@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>DVBANK</AssemblyName>
+		<RootNamespace>DVBANK</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="0Harmony"><Private>false</Private></Reference>
+		<Reference Include="UnityModManager"><Private>false</Private></Reference>
+		<Reference Include="Assembly-CSharp"><Private>false</Private></Reference>
+		<Reference Include="UnityEngine"><Private>false</Private></Reference>
+		<Reference Include="UnityEngine.CoreModule"><Private>false</Private></Reference>
+		<Reference Include="UnityEngine.IMGUIModule"><Private>false</Private></Reference>
+		<Reference Include="UnityEngine.TextRenderingModule"><Private>false</Private></Reference>
+		<Reference Include="UnityEngine.UI"><Private>false</Private></Reference>
+		<Reference Include="Unity.TextMeshPro"><Private>false</Private></Reference>
+		<Reference Include="Newtonsoft.Json"><Private>false</Private></Reference>
+		<Reference Include="DV.Utils"><Private>false</Private></Reference>
+		<Reference Include="DV.Common"><Private>false</Private></Reference>
+		<Reference Include="DV.Inventory"><Private>false</Private></Reference>
+		<Reference Include="DV.ThingTypes"><Private>false</Private></Reference>
+		<Reference Include="WorldStreamer"><Private>false</Private></Reference>
+		<Reference Include="CareerManagerAPI">
+			<HintPath>$(DvInstallDir)\Mods\CareerManagerAPI\CareerManagerAPI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="info.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<Target Name="CopyToGame" AfterTargets="Build" Condition="'$(DvInstallDir)' != '' And Exists('$(DvInstallDir)\Mods')">
+		<PropertyGroup>
+			<GameModDir>$(DvInstallDir)\Mods\DVBANK</GameModDir>
+		</PropertyGroup>
+		<MakeDir Directories="$(GameModDir)" />
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameModDir)" />
+		<Copy SourceFiles="$(ProjectDir)info.json" DestinationFolder="$(GameModDir)" />
+	</Target>
+</Project>
